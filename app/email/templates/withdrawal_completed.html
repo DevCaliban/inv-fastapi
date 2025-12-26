@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">Withdrawal Complete! 🎉</h1>
+
+<p class="message">
+    Great news, {{ username }}! Your withdrawal has been processed and sent to your wallet. 
+    The funds should arrive shortly.
+</p>
+
+<div class="alert alert-success">
+    <strong>✓ Success!</strong> ${{ net_amount }} has been sent to your wallet.
+</div>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">Withdrawal ID: </span>
+        <span class="info-value">{{ withdrawal_id }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Amount Withdrawn: </span>
+        <span class="info-value">${{ amount }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Processing Fee: </span>
+        <span class="info-value">-${{ fee }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Amount Sent: </span>
+        <span class="info-value highlight">${{ net_amount }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Cryptocurrency: </span>
+        <span class="info-value">{{ symbol }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Network: </span>
+        <span class="info-value">{{ network }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Status: </span>
+        <span class="info-value highlight">Completed</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Processed At: </span>
+        <span class="info-value">{{ processed_at }}</span>
+    </div>
+</div>
+
+{% if tx_hash %}
+<div class="code-box">
+    <p style="color: #64748b; font-size: 12px; margin-bottom: 10px;">TRANSACTION HASH: </p>
+    <p style="color: #22c55e; font-family: monospace; font-size: 12px; word-break: break-all;">{{ tx_hash }}</p>
+</div>
+{% endif %}
+
+<div class="info-box" style="border-color: #22c55e;">
+    <p style="color: #64748b; font-size: 12px; margin-bottom: 5px;">DESTINATION WALLET: </p>
+    <p style="color: #f1f5f9; font-family: monospace; font-size: 13px; word-break: break-all; margin: 0;">{{ wallet_address }}</p>
+</div>
+
+<table class="stats-grid" style="border-spacing: 10px; border-collapse: separate;">
+    <tr>
+        <td class="stat-item">
+            <span class="stat-value">${{ remaining_balance }}</span>
+            <span class="stat-label">Remaining Balance: </span>
+        </td>
+        <td class="stat-item">
+            <span class="stat-value">${{ total_withdrawn }}</span>
+            <span class="stat-label">Total Withdrawn: </span>
+        </td>
+    </tr>
+</table>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/dashboard" class="button">Go to Dashboard</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="message">
+    <strong>Continue Growing Your Wealth</strong>
+</p>
+<p class="message">
+    Don't let your money sit idle! Reinvest your earnings and take advantage of compound growth 
+    with our investment plans.
+</p>
+{% endblock %}

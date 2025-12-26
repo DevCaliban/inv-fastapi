@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">New Referral Signup! 🎉</h1>
+
+<p class="message">
+    Great news, {{ username }}! Someone just signed up using your referral code. 
+    You're one step closer to earning referral bonuses!
+</p>
+
+<div class="alert alert-success">
+    <strong>+1 Referral!</strong> A new user has joined using your code.
+</div>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">New Member: </span>
+        <span class="info-value">{{ referred_username }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Signed Up</span>
+        <span class="info-value">{{ signup_date }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Your Referral Code: </span>
+        <span class="info-value highlight">{{ referral_code }}</span>
+    </div>
+</div>
+
+<table class="stats-grid" style="border-spacing: 10px; border-collapse: separate;">
+    <tr>
+        <td class="stat-item">
+            <span class="stat-value">{{ total_referrals }}</span>
+            <span class="stat-label">Total Referrals: </span>
+        </td>
+        <td class="stat-item">
+            <span class="stat-value">${{ total_bonus_earned }}</span>
+            <span class="stat-label">Total Bonus Earned: </span>
+        </td>
+    </tr>
+</table>
+
+<div class="info-box" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(20, 184, 166, 0.05) 100%);">
+    <p style="color: #f1f5f9; margin-bottom: 10px;"><strong>💰 How Referral Bonuses Work</strong></p>
+    <p style="color: #94a3b8; font-size: 14px; margin: 0;">
+        When {{ referred_username }} makes their first investment, you'll automatically receive 
+        a <strong style="color: #22c55e;">{{ bonus_rate }}% bonus</strong> on their investment amount, 
+        credited directly to your wallet!
+    </p>
+</div>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/referrals" class="button">View Referrals</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="message">
+    <strong>Keep sharing and earning!</strong>
+</p>
+<p class="message">
+    The more friends you refer, the more you earn. Share your referral code on social media, 
+    messaging apps, or directly with friends and family.
+</p>
+
+<div class="code-box">
+    <p style="color: #64748b; font-size: 12px; margin-bottom: 10px;">YOUR REFERRAL CODE</p>
+    <p class="code-value">{{ referral_code }}</p>
+</div>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/register?ref={{ referral_code }}" class="button button-secondary">
+        Copy Referral Link
+    </a>
+</div>
+{% endblock %}

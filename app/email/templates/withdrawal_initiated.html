@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">Withdrawal Request Submitted 📤</h1>
+
+<p class="message">
+    Hello {{ username }}, your withdrawal request has been submitted and is now being processed. 
+    We'll notify you once it's completed.
+</p>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">Withdrawal ID: </span>
+        <span class="info-value">{{ withdrawal_id }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Amount: </span>
+        <span class="info-value">${{ amount }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Processing Fee: </span>
+        <span class="info-value warning">-${{ fee }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">You'll Receive: </span>
+        <span class="info-value highlight">${{ net_amount }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Cryptocurrency: </span>
+        <span class="info-value">{{ symbol }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Network: </span>
+        <span class="info-value">{{ network }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Status: </span>
+        <span class="info-value warning">Processing</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Submitted At: </span>
+        <span class="info-value">{{ created_at }}</span>
+    </div>
+</div>
+
+<div class="info-box" style="border-color: #3b82f6;">
+    <p style="color: #3b82f6; font-weight: 600; margin-bottom: 10px;">📍 Destination Wallet: </p>
+    <p style="color: #f1f5f9; font-family: monospace; font-size: 13px; word-break: break-all; margin: 0;">{{ wallet_address }}</p>
+</div>
+
+<div class="alert alert-info">
+    <strong>ℹ️ Processing Time:</strong> Withdrawals are typically processed within 1-24 hours. 
+    High-value withdrawals may require additional verification.
+</div>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/withdrawals" class="button">Track Withdrawal</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="message">
+    <strong>Important Information: </strong>
+</p>
+
+<ul style="color: #94a3b8; line-height: 2;">
+    <li>Funds have been deducted from your wallet balance</li>
+    <li>You'll receive a confirmation email once the transaction is complete</li>
+    <li>Blockchain confirmations may take additional time</li>
+    <li>Please verify the destination address is correct</li>
+</ul>
+
+<div class="security-notice">
+    <strong>⚠️ Security Alert:</strong> If you didn't request this withdrawal, please contact 
+    support immediately at <a href="mailto:support@ronyate.com" style="color: #22c55e;">support@ronyate.com</a>
+</div>
+{% endblock %}

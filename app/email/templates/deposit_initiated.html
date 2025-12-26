@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">Deposit Request Received 📥</h1>
+
+<p class="message">
+    Hello {{ username }}, we have received your deposit request. Your transaction is now 
+    being processed and will be credited to your wallet once confirmed.
+</p>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">Deposit ID: </span>
+        <span class="info-value">{{ deposit_id }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Amount: </span>
+        <span class="info-value highlight">{{ amount }} {{ symbol }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">USD Value: </span>
+        <span class="info-value">${{ amount_usd }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Network: </span>
+        <span class="info-value">{{ network }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Status: </span>
+        <span class="info-value warning">Pending Confirmation</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Submitted At: </span>
+        <span class="info-value">{{ created_at }}</span>
+    </div>
+</div>
+
+{% if tx_hash %}
+<div class="code-box">
+    <p style="color: #64748b; font-size: 12px; margin-bottom: 10px;">TRANSACTION HASH: </p>
+    <p style="color: #22c55e; font-family: monospace; font-size: 12px; word-break: break-all;">{{ tx_hash }}</p>
+</div>
+{% endif %}
+
+<div class="alert alert-info">
+    <strong>ℹ️ Processing Time:</strong> Deposits typically take 10-30 minutes to confirm, 
+    depending on network congestion. You'll receive another email once confirmed.
+</div>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/deposits" class="button">View Deposit Status</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="message">
+    <strong>What happens next?</strong>
+</p>
+<p class="message">
+    Our team will verify your transaction on the blockchain. Once confirmed, the funds will 
+    be automatically credited to your wallet and you can start investing immediately.
+</p>
+
+<div class="security-notice">
+    <strong>🔒 Important:</strong> Only send {{ symbol }} on the {{ network }} network to the 
+    provided address. Sending other cryptocurrencies or using wrong networks may result in 
+    permanent loss of funds.
+</div>
+{% endblock %}

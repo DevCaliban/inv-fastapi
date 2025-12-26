@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">New Login Detected 🔐</h1>
+
+<p class="message">
+    Hello {{ username }}, we detected a new sign-in to your Ronyate Investment account. 
+    If this was you, no action is needed.
+</p>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">Date & Time: </span>
+        <span class="info-value">{{ login_time }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">IP Address: </span>
+        <span class="info-value">{{ ip_address }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Device: </span>
+        <span class="info-value">{{ device }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Location: </span>
+        <span class="info-value">{{ location }}</span>
+    </div>
+</div>
+
+<div class="alert alert-warning">
+    <strong>⚠️ Wasn't you?</strong> If you didn't sign in, your account may be compromised. 
+    Please secure your account immediately by changing your password.
+</div>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/settings" class="button">Review Account Settings</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="message">
+    <strong>Security Recommendations:</strong>
+</p>
+
+<ul style="color: #94a3b8; line-height: 2;">
+    <li>Use a strong, unique password for your account</li>
+    <li>Enable two-factor authentication (2FA)</li>
+    <li>Never share your login credentials with anyone</li>
+    <li>Log out from shared or public devices</li>
+</ul>
+
+<div class="security-notice">
+    <strong>🔒 Need Help?</strong> If you suspect unauthorized access, contact our support team 
+    immediately at <a href="mailto:support@ronyate.com" style="color: #22c55e;">support@ronyate.com</a>
+</div>
+{% endblock %}

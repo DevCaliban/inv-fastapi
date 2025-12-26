@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">Deposit Could Not Be Processed ❌</h1>
+
+<p class="message">
+    Hello {{ username }}, unfortunately we were unable to process your deposit request. 
+    Please review the details below.
+</p>
+
+<div class="alert alert-danger">
+    <strong>✗ Rejected:</strong> Your deposit request has been declined.
+</div>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">Deposit ID: </span>
+        <span class="info-value">{{ deposit_id }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Amount: </span>
+        <span class="info-value">{{ amount }} {{ symbol }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">USD Value: </span>
+        <span class="info-value">${{ amount_usd }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Network: </span>
+        <span class="info-value">{{ network }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Status: </span>
+        <span class="info-value danger">Rejected</span>
+    </div>
+</div>
+
+{% if admin_note %}
+<div class="info-box" style="border-color: #ef4444;">
+    <p style="color: #ef4444; font-weight: 600; margin-bottom: 10px;">Reason: </p>
+    <p style="color: #94a3b8; margin: 0;">{{ admin_note }}</p>
+</div>
+{% endif %}
+
+<p class="message">
+    <strong>Common reasons for rejection:</strong>
+</p>
+
+<ul style="color: #94a3b8; line-height: 2;">
+    <li>Transaction could not be verified on the blockchain</li>
+    <li>Incorrect amount was sent</li>
+    <li>Wrong network was used</li>
+    <li>Transaction hash is invalid or not found</li>
+</ul>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/deposits" class="button">Try New Deposit</a>
+</div>
+
+<div class="divider"></div>
+
+<div class="security-notice">
+    <strong>Need Help?</strong> If you believe this was a mistake or need assistance, 
+    please contact our support team at <a href="mailto:support@ronyate.com" style="color: #22c55e;">support@ronyate.com</a> 
+    with your deposit ID.
+</div>
+{% endblock %}

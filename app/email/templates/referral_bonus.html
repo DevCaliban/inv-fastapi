@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">Referral Bonus Earned! 💰</h1>
+
+<p class="message">
+    Awesome news, {{ username }}! Your referral {{ referred_username }} just made an investment, 
+    and you've earned a bonus commission!
+</p>
+
+<div class="alert alert-success">
+    <strong>+${{ bonus_amount }} Bonus!</strong> Credited to your wallet.
+</div>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">Referred User: </span>
+        <span class="info-value">{{ referred_username }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Their Investment: </span>
+        <span class="info-value">${{ investment_amount }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Bonus Rate: </span>
+        <span class="info-value">{{ bonus_rate }}%</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Your Bonus: </span>
+        <span class="info-value highlight">+${{ bonus_amount }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Credited At: </span>
+        <span class="info-value">{{ credited_at }}</span>
+    </div>
+</div>
+
+<table class="stats-grid" style="border-spacing: 10px; border-collapse: separate;">
+    <tr>
+        <td class="stat-item">
+            <span class="stat-value">${{ new_balance }}</span>
+            <span class="stat-label">New Balance: </span>
+        </td>
+        <td class="stat-item">
+            <span class="stat-value">${{ total_bonus_earned }}</span>
+            <span class="stat-label">Total Bonus Earned: </span>
+        </td>
+        <td class="stat-item">
+            <span class="stat-value">{{ total_referrals }}</span>
+            <span class="stat-label">Total Referrals: </span>
+        </td>
+    </tr>
+</table>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/referrals" class="button">View All Referrals</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="message">
+    <strong>Maximize Your Referral Earnings</strong>
+</p>
+
+<div class="info-box" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(20, 184, 166, 0.05) 100%);">
+    <p style="margin: 0 0 15px 0; color: #f1f5f9;"><strong>📣 Share More, Earn More</strong></p>
+    <p style="margin: 0 0 20px 0; color: #94a3b8; font-size: 14px;">
+        There's no limit to how many people you can refer. Each successful referral puts more money in your pocket!
+    </p>
+    
+    <p style="margin: 0 0 15px 0; color: #f1f5f9;"><strong>🎯 Target High-Value Investors</strong></p>
+    <p style="margin: 0; color: #94a3b8; font-size: 14px;">
+        Higher investments = higher bonuses for you. A referral investing $10,000 earns you ${{ example_high_bonus }}!
+    </p>
+</div>
+
+<div class="code-box">
+    <p style="color: #64748b; font-size: 12px; margin-bottom: 10px;">YOUR REFERRAL LINK</p>
+    <p style="color: #22c55e; font-family: monospace; font-size: 14px; word-break: break-all;">
+        {{ frontend_url }}/register?ref={{ referral_code }}
+    </p>
+</div>
+{% endblock %}

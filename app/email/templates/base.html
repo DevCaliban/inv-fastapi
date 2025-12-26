@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ subject }}</title>
+    <style>
+        /* Reset */
+        body, table, td, p, a, li, blockquote {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+        body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+        }
+        
+        /* Main Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0a0f18;
+            color: #e2e8f0;
+        }
+        
+        .email-wrapper {
+            width: 100%;
+            background-color: #0a0f18;
+            padding: 40px 20px;
+        }
+        
+        .email-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #0f1623;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+        }
+        
+        /* Header */
+        .email-header {
+            background: linear-gradient(135deg, #22c55e 0%, #10b981 50%, #14b8a6 100%);
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0a0f18;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #0a0f18;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-img {
+            display: block;
+            width: 48px;
+            height: 48px;
+        }
+        
+        /* Body */
+        .email-body {
+            padding: 40px 30px;
+        }
+        
+        .greeting {
+            font-size: 24px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 20px;
+        }
+        
+        .message {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background-color: #1a2234;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px solid #334155;
+        }
+        
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        
+        .info-label {
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        .info-value {
+            color: #f1f5f9;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: right;
+        }
+        
+        .info-value.highlight {
+            color: #22c55e;
+        }
+        
+        .info-value.warning {
+            color: #f59e0b;
+        }
+        
+        .info-value.danger {
+            color: #ef4444;
+        }
+        
+        /* Buttons */
+        .button-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #22c55e 0%, #10b981 100%);
+            color: #0a0f18 !important;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+        
+        .button-secondary {
+            background: #1e293b;
+            color: #f1f5f9 !important;
+            border: 1px solid #334155;
+        }
+        
+        /* Alert Boxes */
+        .alert {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .alert-success {
+            background-color: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #22c55e;
+        }
+        
+        .alert-warning {
+            background-color: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #f59e0b;
+        }
+        
+        .alert-info {
+            background-color: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #3b82f6;
+        }
+        
+        .alert-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #ef4444;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: table;
+            width: 100%;
+            margin: 25px 0;
+        }
+        
+        .stat-item {
+            display: table-cell;
+            text-align: center;
+            padding: 20px;
+            background-color: #1a2234;
+            border-radius: 10px;
+        }
+        
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #22c55e;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+        
+        /* Divider */
+        .divider {
+            height: 1px;
+            background-color: #334155;
+            margin: 30px 0;
+        }
+        
+        /* Footer */
+        .email-footer {
+            background-color: #0a0f18;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+        }
+        
+        .footer-links {
+            margin-bottom: 20px;
+        }
+        
+        .footer-links a {
+            color: #64748b;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            color: #22c55e;
+        }
+        
+        .footer-text {
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 36px;
+            height: 36px;
+            background-color: #1e293b;
+            border-radius: 50%;
+            margin: 0 5px;
+            text-align: center;
+            line-height: 36px;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+        
+        /* Security Notice */
+        .security-notice {
+            background-color: #1a2234;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #64748b;
+        }
+        
+        .security-notice strong {
+            color: #f59e0b;
+        }
+        
+        /* Code/Token Box */
+        .code-box {
+            background-color: #1a2234;
+            border: 2px dashed #334155;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .code-value {
+            font-family: 'Courier New', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            color: #22c55e;
+            letter-spacing: 4px;
+        }
+        
+        /* Responsive */
+        @media only screen and (max-width: 600px) {
+            .email-body {
+                padding: 25px 20px;
+            }
+            
+            .greeting {
+                font-size: 20px;
+            }
+            
+            .message {
+                font-size: 15px;
+            }
+            
+            .button {
+                padding: 14px 30px;
+                font-size: 14px;
+            }
+            
+            .stat-item {
+                display: block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <div class="email-container">
+            <!-- Header -->
+            <div class="email-header">
+                <a href="{{ frontend_url }}" class="logo">
+                    <span class="logo-icon">
+                        <img class="logo-img" src="https://res.cloudinary.com/deioo5lrm/image/upload/v1766481552/ry-logo_gej2jy.png" alt="Ronyate Logo" width="24" height="24">
+                    </span>
+                    Ronyate
+                </a>
+            </div>
+            
+            <!-- Body -->
+            <div class="email-body">
+                {% block content %}{% endblock %}
+            </div>
+            
+            <!-- Footer -->
+            <div class="email-footer">
+                <div class="footer-links">
+                    <a href="{{ frontend_url }}">Home</a>
+                    <a href="{{ frontend_url }}/about">About</a>
+                    <a href="{{ frontend_url }}/dashboard">Dashboard</a>
+                    <a href="{{ frontend_url }}/#plans">Plans</a>
+                </div>
+                
+                <div class="footer-text">
+                    <p>© {{ year }} Ronyate Investment. All rights reserved.</p>
+                    <p>One Raffles Place, Tower 2, #20-61, Singapore 048616</p>
+                    <p style="margin-top: 15px;">
+                        You received this email because you have an account with Ronyate Investment.
+                        <br>
+                        If you didn't request this, please <a href="/cdn-cgi/l/email-protection#8ffcfaffffe0fdfbcffde0e1f6eefbeaa1ece0e2" style="color: #22c55e;">contact support</a>.
+                    </p>
+                </div>
+            </div>

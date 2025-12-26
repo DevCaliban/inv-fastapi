@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="greeting">Deposit Confirmed! ✅</h1>
+
+<p class="message">
+    Great news, {{ username }}! Your deposit has been confirmed and credited to your wallet. 
+    You're now ready to start investing and earning daily returns!
+</p>
+
+<div class="alert alert-success">
+    <strong>✓ Success!</strong> ${{ amount_usd }} has been added to your wallet balance.
+</div>
+
+<div class="info-box">
+    <div class="info-row">
+        <span class="info-label">Deposit ID: </span>
+        <span class="info-value">{{ deposit_id }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Amount Credited: </span>
+        <span class="info-value highlight">${{ amount_usd }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Crypto Amount: </span>
+        <span class="info-value">{{ amount }} {{ symbol }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Network: </span>
+        <span class="info-value">{{ network }}</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Status: </span>
+        <span class="info-value highlight">Confirmed</span>
+    </div>
+    <div class="info-row">
+        <span class="info-label">Confirmed At: </span>
+        <span class="info-value">{{ confirmed_at }}</span>
+    </div>
+</div>
+
+<table class="stats-grid" style="border-spacing: 10px; border-collapse: separate;">
+    <tr>
+        <td class="stat-item">
+            <span class="stat-value">${{ new_balance }}</span>
+            <span class="stat-label">New Balance: </span>
+        </td>
+        <td class="stat-item">
+            <span class="stat-value">${{ total_deposited }}</span>
+            <span class="stat-label">Total Deposited: </span>
+        </td>
+    </tr>
+</table>
+
+<div class="button-container">
+    <a href="{{ frontend_url }}/investments" class="button">Start Investing Now</a>
+</div>
+
+<div class="divider"></div>
+
+<p class="message">
+    <strong>Ready to grow your wealth?</strong>
+</p>
+<p class="message">
+    Choose from our investment plans with daily returns up to 15%. The sooner you invest, 
+    the sooner you start earning!
+</p>
+
+<div class="info-box" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.05) 0%, rgba(20, 184, 166, 0.05) 100%); text-align: center;">
+    <p style="color: #94a3b8; margin-bottom: 10px;">Our most popular plan</p>
+    <p style="color: #22c55e; font-size: 36px; font-weight: 700; margin: 0;">8% Daily</p>
+    <p style="color: #64748b; font-size: 14px; margin-top: 5px;">Premium Plan • 14 Days • 112% Total Return</p>
+</div>
+{% endblock %}
